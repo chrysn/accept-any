@@ -209,8 +209,8 @@ and that it opens for additional states that can be represented in new media typ
 
 The multipart/empty media type indicates an empty set of available alternatives.
 
-* Type name: multipart
-* Subtype name: empty
+* Type name: application
+* Subtype name: multipart-empty
 * Required parameters: N/A
 * Optional parameters: N/A
 * Encoding considerations: This media type only describes empty representations.
