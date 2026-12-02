@@ -205,9 +205,22 @@ More convenient aspects of this approach are that a null media type can easily b
 and that it opens for additional states that can be represented in new media types
 (e.g. a generic "tombstone" type that can be placed in a resource to indicate that there is no fresh representation, but possibly tells a bit about the history).
 
-## Suggested Media Type
+## Media type for empty resources
 
-The multipart/empty media type indicates an empty set of available alternatives.
+\[ This text might be moved into {{?I-D.ietf-core-coap-pubsub}} if adopted there. \]
+
+This document specifies a new media type and content-format
+that can be used in places where a resource is empty in the sense of not having a representation in any other concrete format.
+
+It is encoded in an empty byte sequence.
+
+Semantically, it is equivalent to a multi-part alternative representation with no actual entries,
+such as the empty CBOR array encoded in application/multipart-core as defiend in {{?RFC8710}}.
+Apart from the single-byte saving,
+having a dedicated media type allows clients to specifically only allow this minimal format in a response,
+as opposed to being open any media type encoded in a non-empty multipart message.
+
+For registration into {{!IANA.media-types}}, it is described as:
 
 * Type name: application
 * Subtype name: multipart-empty
@@ -216,3 +229,11 @@ The multipart/empty media type indicates an empty set of available alternatives.
 * Encoding considerations: This media type only describes empty representations.
 * Applications that use this media type: {{?I-D.ietf-core-coap-pubsub}} (if applied)
 * Intended usage: limited use -- in applications where the absence of content in a resource is distinct from the resource not existing at all.
+
+In parallel, the content-format CPA26 is described for inclusion into {{!IANA.core-parameters}} with those properties:
+
+* Content Type: application/multipart-empty
+* Content Coding: (none / identity)
+* Media type: application/multipart-empty
+* ID: CPA26 \[ RFC editor is requested to replacre all occurrences of that value with the value assigned by IANA \]
+* Reference: \[ this document \]
