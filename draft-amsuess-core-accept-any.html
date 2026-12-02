@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Accept-Any option for CoAP</title>
+<title>Accept-Any-Of option for CoAP</title>
 <meta content="Christian Amsüss" name="author">
 <meta content="
-       This memo defines the Accept-Any option,
+       This memo defines the Accept-Any-Of option,
 which provides a more flexible content negotiation than the one originally specified
 for the Constrained Application Protocol (CoAP) in  .
 As this is particularly useful with, but ruled out in, CoAP observation ( ),
@@ -1045,12 +1045,12 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">Accept-Any option for CoAP</td>
-<td class="right">November 2026</td>
+<td class="center">Accept-Any-Of option for CoAP</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Amsüss</td>
-<td class="center">Expires 23 May 2027</td>
+<td class="center">Expires 5 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1066,12 +1066,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc7641" class="eref">7641</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-19" class="published">19 November 2026</time>
+<time datetime="2026-12-02" class="published">2 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-23">23 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-05">5 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1080,10 +1080,10 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">Accept-Any option for CoAP</h1>
+<h1 id="title">Accept-Any-Of option for CoAP</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This memo defines the Accept-Any option,
+<p id="section-abstract-1">This memo defines the Accept-Any-Of option,
 which provides a more flexible content negotiation than the one originally specified
 for the Constrained Application Protocol (CoAP) in <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>.
 As this is particularly useful with, but ruled out in, CoAP observation (<span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>),
@@ -1123,7 +1123,7 @@ that is updated to allow it.<a href="#section-abstract-1" class="pilcrow">¶</a>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 23 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 5 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1154,9 +1154,14 @@ that is updated to allow it.<a href="#section-abstract-1" class="pilcrow">¶</a>
 <nav class="toc"><ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
             <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-conventions" class="internal xref">Conventions</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
-            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-the-accept-any-option" class="internal xref">The Accept-Any option</a></p>
+            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-the-accept-any-of-option" class="internal xref">The Accept-Any-Of Option</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.1">
                 <p id="section-toc.1-1.2.2.1.1" class="keepWithNext"><a href="#section-2.1" class="auto internal xref">2.1</a>.  <a href="#name-proxy-behavior" class="internal xref">Proxy behavior</a></p>
@@ -1178,29 +1183,35 @@ that is updated to allow it.<a href="#section-abstract-1" class="pilcrow">¶</a>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
-            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-references" class="internal xref">References</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
-                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
-                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
-</li>
-            </ul>
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-open-questions" class="internal xref">Open questions</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-comaparison-with-206-no-con" class="internal xref">Comaparison with 2.06 No Content</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-references" class="internal xref">References</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
-                <p id="section-toc.1-1.6.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-suggested-media-type" class="internal xref">Suggested media type</a></p>
+                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-open-questions" class="internal xref">Open questions</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-comparison-with-206-no-cont" class="internal xref">Comparison with 2.06 No Content</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
+                <p id="section-toc.1-1.8.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-suggested-media-type" class="internal xref">Suggested Media Type</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1211,67 +1222,113 @@ that is updated to allow it.<a href="#section-abstract-1" class="pilcrow">¶</a>
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">[ This document is document has been revised from the original 2019 version
-after pub-sub moved away from desiring non-crated states,
+<p id="section-1-1">[ This document has been revised from the original 2019 version
+after pub-sub moved away from desiring non-created states,
 and moved back to that during AD review in 2026. ]<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">When CoAP content format defined in <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>,
-the choice was made to have the initial content negotiation allow the client to only pick zero or one content format.
+<p id="section-1-2">When CoAP Content-Format was defined in <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>,
+the choice was made to have the initial content negotiation allow the client to only pick zero or one content format (Accept).
 This is a good choice for many situations
 and ensures that proxies can cache as much as possible without added complexity.
 A client that does not know a usable content format would either leave the request field absent,
 indicating it would accept any response,
-or try several acceptble values in a series of requests.<a href="#section-1-2" class="pilcrow">¶</a></p>
+or try several acceptable values in a series of requests.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">In line with that choice,
-observation (<span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>) required notification responses
-to carry the same content format in the notification as in the original response.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">For applications that expect a representation to change its representability to change during an observation's lifetime,
-<span>[<a href="#I-D.ietf-core-multipart-ct" class="cite xref">I-D.ietf-core-multipart-ct</a>]</span> introduces a way of wrapping responses in an application/multipart-core response.
+observation (<span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>) requires notification responses
+to carry the same Content-Format in the notification as in the original response.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">For applications that expect a representation to change its media type during an observation's lifetime,
+<span>[<a href="#RFC8710" class="cite xref">RFC8710</a>]</span> introduced a way of wrapping response payloads in an application/multipart-core media type.
 That approach is convenient for bags of representations,
 but lacks actual content negotiation
 and produces representations that are not directly usable
 but need to be processed from inside the multipart representation.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">This document introduces an additional way for the client to indicate its set of acceptable content formats,
+<p id="section-1-5">This document introduces an additional way for the client to indicate its set of acceptable content-formats,
 and removes the same-content-format limitation during observation.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<div id="conventions">
+<section id="section-1.1">
+        <h3 id="name-conventions">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-conventions" class="section-name selfRef">Conventions</a>
+        </h3>
+<p id="section-1.1-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
+"<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
+described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
+appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="the-accept-any-option">
+</section>
+</div>
+<div id="the-accept-any-of-option">
 <section id="section-2">
-      <h2 id="name-the-accept-any-option">
-<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-the-accept-any-option" class="section-name selfRef">The Accept-Any option</a>
+      <h2 id="name-the-accept-any-of-option">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-the-accept-any-of-option" class="section-name selfRef">The Accept-Any-Of Option</a>
       </h2>
-<p id="section-2-1">A new option Accept-Any is defined. It is critical [ I don't fully see
-why but follow Accept here ], safe-to-foward and part of the cache key.
-Its format is uint up to 2 long (indicating content types), it is Class
+<p id="section-2-1">A new option Accept-Any-Of is defined. It is critical [ I don't fully see
+why but follow Accept here ], safe-to-forward and part of the cache key.
+Its format is uint, up to 2 bytes long (indicating a content format), it is Class
 E in OSCORE, usable in requests only, and repeatable.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">Repeatability is the only aspect in which it differs from Accept in
-terms of option properties.<a href="#section-2-2" class="pilcrow">¶</a></p>
-<p id="section-2-3">Its values indicate a list of acceptable representations in order of
-decreasing preference. A server MUST answer with the first format it can
+<span id="name-accept-any-of-ccritical-uun"></span><div id="tbl-aao">
+<table class="center" id="table-1">
+        <caption>
+<a href="#table-1" class="selfRef">Table 1</a>:
+<a href="#name-accept-any-of-ccritical-uun" class="selfRef">Accept-Any-Of; C=Critical, U=Unsafe, N=NoCacheKey, R=Repeatable</a>
+        </caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">No.</th>
+            <th class="text-left" rowspan="1" colspan="1">C</th>
+            <th class="text-left" rowspan="1" colspan="1">U</th>
+            <th class="text-left" rowspan="1" colspan="1">N</th>
+            <th class="text-left" rowspan="1" colspan="1">R</th>
+            <th class="text-left" rowspan="1" colspan="1">Name</th>
+            <th class="text-left" rowspan="1" colspan="1">Format</th>
+            <th class="text-left" rowspan="1" colspan="1">Length</th>
+            <th class="text-left" rowspan="1" colspan="1">Default</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+            <td class="text-left" rowspan="1" colspan="1">x</td>
+            <td class="text-left" rowspan="1" colspan="1"> </td>
+            <td class="text-left" rowspan="1" colspan="1"> </td>
+            <td class="text-left" rowspan="1" colspan="1">x</td>
+            <td class="text-left" rowspan="1" colspan="1">Accept-Any-Of</td>
+            <td class="text-left" rowspan="1" colspan="1">uint</td>
+            <td class="text-left" rowspan="1" colspan="1">0-2</td>
+            <td class="text-left" rowspan="1" colspan="1">(none)</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+<p id="section-2-3">Repeatability is the only aspect in which it differs from Accept in
+terms of option properties.<a href="#section-2-3" class="pilcrow">¶</a></p>
+<p id="section-2-4">The values in a sequence of Accept-Any-Of options indicate a list of acceptable representations in order of
+decreasing preference. A server <span class="bcp14">MUST</span> answer with the first format it can
 represent the requested state in, or 4.06 (Not Acceptable) if it could
 answer successfully but the response would not match any of the option
-values.<a href="#section-2-3" class="pilcrow">¶</a></p>
-<p id="section-2-4">The Accept-Any option MUST NOT be used exactly once;
+values.<a href="#section-2-4" class="pilcrow">¶</a></p>
+<p id="section-2-5">The Accept-Any-Of option <span class="bcp14">MUST NOT</span> be used exactly once;
 that request's meaning would be identical to that of a single Accept option.
-Instead, a single Accept option is used.<a href="#section-2-4" class="pilcrow">¶</a></p>
+Instead, a single Accept option is used.<a href="#section-2-5" class="pilcrow">¶</a></p>
+<p id="section-2-6">The Accept-Any-Of option <span class="bcp14">MUST NOT</span> be used alongside an Accept option.<a href="#section-2-6" class="pilcrow">¶</a></p>
 <div id="proxy-behavior">
 <section id="section-2.1">
         <h3 id="name-proxy-behavior">
 <a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-proxy-behavior" class="section-name selfRef">Proxy behavior</a>
         </h3>
-<p id="section-2.1-1">A proxy MAY ignore this option per its properties
+<p id="section-2.1-1">A proxy <span class="bcp14">MAY</span> ignore this option per its properties
 (and serve a cached response if the cache key matches),
 but can implement additional behavior to enhance its cache.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
 <p id="section-2.1-2">A proxy is allowed to serve a cached representation to a request with a different
-sequence of Accept-Any options, provided the second request has an
-Accept value of the cached representation, or all the content formats
+sequence of Accept-Any-Of options, provided the second request has an
+Accept value that matches the cached representation, or all the content formats
 that precede the available content format in the second request's
-Accept-Any options also preceded the available representation in any
+Accept-Any-Of options also preceded the available representation in any
 earlier (fresh) request's list.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
-<p id="section-2.1-3">When a request that carries Accept-Any is answered 4.06 (or with any
-but the first format requested by Accept-Any in its Content-Format), a proxy SHOULD [ we
-can't have a MUST here w/o making it non-safe-to-forward, but I think
+<p id="section-2.1-3">When a request that carries Accept-Any-Of is answered 4.06 (or with any
+but the first format requested by Accept-Any-Of in its Content-Format), a proxy <span class="bcp14">SHOULD</span> [ we
+can't have a <span class="bcp14">MUST</span> here w/o making it non-safe-to-forward, but I think
 it's sufficient ] invalidate all known representations in any of the
-requested formats (or the formats preceeding the returned one,
+requested formats (or the formats preceding the returned one,
 respectively).<a href="#section-2.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1288,7 +1345,8 @@ respectively).<a href="#section-2.1-3" class="pilcrow">¶</a></p>
 <a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-changed-behavior" class="section-name selfRef">Changed behavior</a>
         </h3>
 <p id="section-3.1-1">The requirement that subsequent notifications carry the same
-Content-Format option as the original response (<span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span> Section 3.2) is lifted.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+Content-Format option as the original response (<span><a href="https://rfc-editor.org/rfc/rfc7641#section-3.2" class="relref">Section 3.2</a> of [<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>) is lifted.
+Note that the requirement resulting from an Accept option in the request (that has the same effect of not admitting changes to the Content-Format) is unchanged.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rationale">
@@ -1296,7 +1354,7 @@ Content-Format option as the original response (<span>[<a href="#RFC7641" class=
         <h3 id="name-rationale">
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-rationale" class="section-name selfRef">Rationale</a>
         </h3>
-<p id="section-3.2-1">Observing resources whose available representations changed is a key feature of Accept-Any,
+<p id="section-3.2-1">Observing resources whose available representations changed is a key feature of Accept-Any-Of,
 and necessary to implement pub-sub topics that have no initial value
 (but a "null" representation with a dedicated content format)
 without losing content negotiation and direct usability of the response.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
@@ -1316,7 +1374,7 @@ when its resource changes the available content formats
 <p id="section-3.3-1">Changes to the returned media type can either happen when<a href="#section-3.3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.3-2.1">
-            <p id="section-3.3-2.1.1">Accept-Any was sent in the request -- in which case both server and
+            <p id="section-3.3-2.1.1">Accept-Any-Of was sent in the request -- in which case both server and
 client know the updated rules, or<a href="#section-3.3-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.3-2.2">
@@ -1345,45 +1403,73 @@ behavior.<a href="#section-3.3-3" class="pilcrow">¶</a></p>
 </div>
 </section>
 </div>
-<div id="sec-combined-references">
+<div id="iana-considerations">
 <section id="section-4">
+      <h2 id="name-iana-considerations">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      </h2>
+<p id="section-4-1">IANA is not yet requested to register <a href="#tbl-aao" class="auto internal xref">Table 1</a> in <span>[<a href="#IANA.core-parameters" class="cite xref">IANA.core-parameters</a>]</span>.<a href="#section-4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="security-considerations">
+<section id="section-5">
+      <h2 id="name-security-considerations">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-5-1">TBD<a href="#section-5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-combined-references">
+<section id="section-6">
       <h2 id="name-references">
-<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
 <div id="sec-normative-references">
-<section id="section-4.1">
+<section id="section-6.1">
         <h3 id="name-normative-references">
-<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="IANA.core-parameters">[IANA.core-parameters]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"Constrained RESTful Environments (CoRE) Parameters"</span>, <span>&lt;<a href="https://www.iana.org/assignments/core-parameters">https://www.iana.org/assignments/core-parameters</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC7252">[RFC7252]</dt>
         <dd>
 <span class="refAuthor">Shelby, Z.</span>, <span class="refAuthor">Hartke, K.</span>, and <span class="refAuthor">C. Bormann</span>, <span class="refTitle">"The Constrained Application Protocol (CoAP)"</span>, <span class="seriesInfo">RFC 7252</span>, <span class="seriesInfo">DOI 10.17487/RFC7252</span>, <time datetime="2014-06" class="refDate">June 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7252">https://www.rfc-editor.org/rfc/rfc7252</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7641">[RFC7641]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Hartke, K.</span>, <span class="refTitle">"Observing Resources in the Constrained Application Protocol (CoAP)"</span>, <span class="seriesInfo">RFC 7641</span>, <span class="seriesInfo">DOI 10.17487/RFC7641</span>, <time datetime="2015-09" class="refDate">September 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7641">https://www.rfc-editor.org/rfc/rfc7641</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+      <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
 </div>
 <div id="sec-informative-references">
-<section id="section-4.2">
+<section id="section-6.2">
         <h3 id="name-informative-references">
-<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
 <dt id="I-D.ietf-core-coap-pubsub">[I-D.ietf-core-coap-pubsub]</dt>
         <dd>
 <span class="refAuthor">Jimenez, J.</span>, <span class="refAuthor">Koster, M.</span>, and <span class="refAuthor">A. Keränen</span>, <span class="refTitle">"A publish-subscribe architecture for the Constrained Application Protocol (CoAP)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-coap-pubsub-22</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-coap-pubsub-22">https://datatracker.ietf.org/doc/html/draft-ietf-core-coap-pubsub-22</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="I-D.ietf-core-multipart-ct">[I-D.ietf-core-multipart-ct]</dt>
-        <dd>
-<span class="refAuthor">Fossati, T.</span>, <span class="refAuthor">Hartke, K.</span>, and <span class="refAuthor">C. Bormann</span>, <span class="refTitle">"Multipart Content-Format for the Constrained Application Protocol (CoAP)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-multipart-ct-04</span>, <time datetime="2019-08-21" class="refDate">21 August 2019</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multipart-ct-04">https://datatracker.ietf.org/doc/html/draft-ietf-core-multipart-ct-04</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="I-D.jimenez-core-coap-no-content-00">[I-D.jimenez-core-coap-no-content-00]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Jimenez, J.</span> and <span class="refAuthor">C. Bormann</span>, <span class="refTitle">"The 2.06 (No Content) Response Code for the Constrained Application Protocol (CoAP)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-jimenez-core-coap-no-content-00</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-jimenez-core-coap-no-content-00">https://datatracker.ietf.org/doc/html/draft-jimenez-core-coap-no-content-00</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8710">[RFC8710]</dt>
+      <dd>
+<span class="refAuthor">Fossati, T.</span>, <span class="refAuthor">Hartke, K.</span>, and <span class="refAuthor">C. Bormann</span>, <span class="refTitle">"Multipart Content-Format for the Constrained Application Protocol (CoAP)"</span>, <span class="seriesInfo">RFC 8710</span>, <span class="seriesInfo">DOI 10.17487/RFC8710</span>, <time datetime="2020-02" class="refDate">February 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8710">https://www.rfc-editor.org/rfc/rfc8710</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1397,27 +1483,28 @@ behavior.<a href="#section-3.3-3" class="pilcrow">¶</a></p>
       </h2>
 <ul class="normal">
 <li class="normal" id="appendix-A-1.1">
-          <p id="appendix-A-1.1.1">We could just as well make Accept repeatable with the same semantics as Accept-Any.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-1.1.1">We could just as well make Accept repeatable with the same semantics as Accept-Any-Of.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-1.2">
-          <p id="appendix-A-1.2.1">Is there any value in having an Accept-All option in parallel to this option
-that asks for a multipart response that contains all the representations?<a href="#appendix-A-1.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-1.2.1">Is there any value in having an Accept-As-Multipart option in parallel to this option
+that asks for a multipart-core response that contains all [ ? ] the representations?<a href="#appendix-A-1.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
-<div id="comaparison-with-206-no-content">
+<div id="comparison-with-206-no-content">
 <section id="appendix-B">
-      <h2 id="name-comaparison-with-206-no-con">
-<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-comaparison-with-206-no-con" class="section-name selfRef">Comaparison with 2.06 No Content</a>
+      <h2 id="name-comparison-with-206-no-cont">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-comparison-with-206-no-cont" class="section-name selfRef">Comparison with 2.06 No Content</a>
       </h2>
 <p id="appendix-B-1">This document was revived with minimal modifications (mostly the addition of this appendix)
 as a response to <span>[<a href="#I-D.jimenez-core-coap-no-content-00" class="cite xref">I-D.jimenez-core-coap-no-content-00</a>]</span>.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <p id="appendix-B-2">To serve the same purpose as that document for the current <span>[<a href="#I-D.ietf-core-coap-pubsub" class="cite xref">I-D.ietf-core-coap-pubsub</a>]</span>:<a href="#appendix-B-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-B-3.1">
-          <p id="appendix-B-3.1.1">Only the relaxation of <span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span> is needed, not the added Accept-Any option: A pubsub resource only has a single topic-content-format anyway.
-(Accept-Any would become relevant if pub-sub were extended to cater for multiple media types;
+          <p id="appendix-B-3.1.1">Only the relaxation of <span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span> is needed, not the added Accept-Any-Of option: A pubsub resource only has a single topic-content-format anyway.
+(That is, under the assumption that Accept would rarely be sent by pubsub clients, due to the Content-Format of a topic being known and fixed; if variability of the Content-Format is admitted in the broker-Accept-Any-Of is needed for the client to select a subset).
+(Accept-Any-Of would become relevant if pub-sub were extended to cater for multiple media types;
 if relevant, this document might be changed to give it <code>,*/*;q=0.1</code> semantics).<a href="#appendix-B-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-3.2">
@@ -1435,7 +1522,7 @@ and that it opens for additional states that can be represented in new media typ
 <div id="suggested-media-type">
 <section id="appendix-B.1">
         <h3 id="name-suggested-media-type">
-<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-suggested-media-type" class="section-name selfRef">Suggested media type</a>
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-suggested-media-type" class="section-name selfRef">Suggested Media Type</a>
         </h3>
 <p id="appendix-B.1-1">The multipart/empty media type indicates an empty set of available alternatives.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">

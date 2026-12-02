@@ -3,18 +3,18 @@
 
 
 CoRE                                                           C. Amsüss
-Internet-Draft                                          19 November 2026
+Internet-Draft                                           2 December 2026
 Updates: 7641 (if approved)                                             
 Intended status: Standards Track                                        
-Expires: 23 May 2027
+Expires: 5 June 2027
 
 
-                       Accept-Any option for CoAP
+                     Accept-Any-Of option for CoAP
                   draft-amsuess-core-accept-any-latest
 
 Abstract
 
-   This memo defines the Accept-Any option, which provides a more
+   This memo defines the Accept-Any-Of option, which provides a more
    flexible content negotiation than the one originally specified for
    the Constrained Application Protocol (CoAP) in [RFC7252].  As this is
    particularly useful with, but ruled out in, CoAP observation
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 23 May 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -69,71 +69,94 @@ Copyright Notice
 Table of Contents
 
    1.  Introduction
-   2.  The Accept-Any option
+     1.1.  Conventions
+   2.  The Accept-Any-Of Option
      2.1.  Proxy behavior
    3.  Update to RFC7641
      3.1.  Changed behavior
      3.2.  Rationale
      3.3.  Impact
-   4.  References
-     4.1.  Normative References
-     4.2.  Informative References
+   4.  IANA Considerations
+   5.  Security Considerations
+   6.  References
+     6.1.  Normative References
+     6.2.  Informative References
    Appendix A.  Open questions
-   Appendix B.  Comaparison with 2.06 No Content
-     B.1.  Suggested media type
+   Appendix B.  Comparison with 2.06 No Content
+     B.1.  Suggested Media Type
    Author's Address
 
 1.  Introduction
 
-   [ This document is document has been revised from the original 2019
-   version after pub-sub moved away from desiring non-crated states, and
-   moved back to that during AD review in 2026. ]
+   [ This document has been revised from the original 2019 version after
+   pub-sub moved away from desiring non-created states, and moved back
+   to that during AD review in 2026. ]
 
-   When CoAP content format defined in [RFC7252], the choice was made to
-   have the initial content negotiation allow the client to only pick
-   zero or one content format.  This is a good choice for many
-   situations and ensures that proxies can cache as much as possible
-   without added complexity.  A client that does not know a usable
-   content format would either leave the request field absent,
-   indicating it would accept any response, or try several acceptble
+   When CoAP Content-Format was defined in [RFC7252], the choice was
+   made to have the initial content negotiation allow the client to only
+   pick zero or one content format (Accept).  This is a good choice for
+   many situations and ensures that proxies can cache as much as
+   possible without added complexity.  A client that does not know a
+   usable content format would either leave the request field absent,
+   indicating it would accept any response, or try several acceptable
    values in a series of requests.
 
-   In line with that choice, observation ([RFC7641]) required
-   notification responses to carry the same content format in the
+   In line with that choice, observation ([RFC7641]) requires
+   notification responses to carry the same Content-Format in the
    notification as in the original response.
 
-   For applications that expect a representation to change its
-   representability to change during an observation's lifetime,
-   [I-D.ietf-core-multipart-ct] introduces a way of wrapping responses
-   in an application/multipart-core response.  That approach is
-   convenient for bags of representations, but lacks actual content
-   negotiation and produces representations that are not directly usable
-   but need to be processed from inside the multipart representation.
+   For applications that expect a representation to change its media
+   type during an observation's lifetime, [RFC8710] introduced a way of
+   wrapping response payloads in an application/multipart-core media
+   type.  That approach is convenient for bags of representations, but
+   lacks actual content negotiation and produces representations that
+   are not directly usable but need to be processed from inside the
+   multipart representation.
 
    This document introduces an additional way for the client to indicate
-   its set of acceptable content formats, and removes the same-content-
+   its set of acceptable content-formats, and removes the same-content-
    format limitation during observation.
 
-2.  The Accept-Any option
+1.1.  Conventions
 
-   A new option Accept-Any is defined.  It is critical [ I don't fully
-   see why but follow Accept here ], safe-to-foward and part of the
-   cache key.  Its format is uint up to 2 long (indicating content
-   types), it is Class E in OSCORE, usable in requests only, and
-   repeatable.
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+2.  The Accept-Any-Of Option
+
+   A new option Accept-Any-Of is defined.  It is critical [ I don't
+   fully see why but follow Accept here ], safe-to-forward and part of
+   the cache key.  Its format is uint, up to 2 bytes long (indicating a
+   content format), it is Class E in OSCORE, usable in requests only,
+   and repeatable.
+
+   +======+===+===+===+===+===============+========+========+=========+
+   | No.  | C | U | N | R | Name          | Format | Length | Default |
+   +======+===+===+===+===+===============+========+========+=========+
+   | TBD1 | x |   |   | x | Accept-Any-Of | uint   | 0-2    | (none)  |
+   +------+---+---+---+---+---------------+--------+--------+---------+
+
+       Table 1: Accept-Any-Of; C=Critical, U=Unsafe, N=NoCacheKey,
+                               R=Repeatable
 
    Repeatability is the only aspect in which it differs from Accept in
    terms of option properties.
 
-   Its values indicate a list of acceptable representations in order of
-   decreasing preference.  A server MUST answer with the first format it
-   can represent the requested state in, or 4.06 (Not Acceptable) if it
-   could answer successfully but the response would not match any of the
-   option values.
+   The values in a sequence of Accept-Any-Of options indicate a list of
+   acceptable representations in order of decreasing preference.  A
+   server MUST answer with the first format it can represent the
+   requested state in, or 4.06 (Not Acceptable) if it could answer
+   successfully but the response would not match any of the option
+   values.
 
-   The Accept-Any option MUST NOT be used exactly once; that request's
-   meaning would be identical to that of a single Accept option.
-   Instead, a single Accept option is used.
+   The Accept-Any-Of option MUST NOT be used exactly once; that
+   request's meaning would be identical to that of a single Accept
+   option.  Instead, a single Accept option is used.
+
+   The Accept-Any-Of option MUST NOT be used alongside an Accept option.
 
 2.1.  Proxy behavior
 
@@ -142,34 +165,36 @@ Table of Contents
    behavior to enhance its cache.
 
    A proxy is allowed to serve a cached representation to a request with
-   a different sequence of Accept-Any options, provided the second
-   request has an Accept value of the cached representation, or all the
-   content formats that precede the available content format in the
-   second request's Accept-Any options also preceded the available
-   representation in any earlier (fresh) request's list.
+   a different sequence of Accept-Any-Of options, provided the second
+   request has an Accept value that matches the cached representation,
+   or all the content formats that precede the available content format
+   in the second request's Accept-Any-Of options also preceded the
+   available representation in any earlier (fresh) request's list.
 
-   When a request that carries Accept-Any is answered 4.06 (or with any
-   but the first format requested by Accept-Any in its Content-Format),
-   a proxy SHOULD [ we can't have a MUST here w/o making it non-safe-to-
-   forward, but I think it's sufficient ] invalidate all known
-   representations in any of the requested formats (or the formats
-   preceeding the returned one, respectively).
+   When a request that carries Accept-Any-Of is answered 4.06 (or with
+   any but the first format requested by Accept-Any-Of in its Content-
+   Format), a proxy SHOULD [ we can't have a MUST here w/o making it
+   non-safe-to-forward, but I think it's sufficient ] invalidate all
+   known representations in any of the requested formats (or the formats
+   preceding the returned one, respectively).
 
 3.  Update to RFC7641
 
 3.1.  Changed behavior
 
    The requirement that subsequent notifications carry the same Content-
-   Format option as the original response ([RFC7641] Section 3.2) is
-   lifted.
+   Format option as the original response (Section 3.2 of [RFC7641]) is
+   lifted.  Note that the requirement resulting from an Accept option in
+   the request (that has the same effect of not admitting changes to the
+   Content-Format) is unchanged.
 
 3.2.  Rationale
 
    Observing resources whose available representations changed is a key
-   feature of Accept-Any, and necessary to implement pub-sub topics that
-   have no initial value (but a "null" representation with a dedicated
-   content format) without losing content negotiation and direct
-   usability of the response.
+   feature of Accept-Any-Of, and necessary to implement pub-sub topics
+   that have no initial value (but a "null" representation with a
+   dedicated content format) without losing content negotiation and
+   direct usability of the response.
 
    The requirement was introduced initially before such content
    negotiation was thought of, and is not a necessary part to the
@@ -183,7 +208,7 @@ Table of Contents
 
    Changes to the returned media type can either happen when
 
-   *  Accept-Any was sent in the request -- in which case both server
+   *  Accept-Any-Of was sent in the request -- in which case both server
       and client know the updated rules, or
 
    *  no Accept header was sent -- in which case the server whose
@@ -208,9 +233,28 @@ Table of Contents
    re-establish.  No proxy implementations are known that implement that
    behavior.
 
-4.  References
+4.  IANA Considerations
 
-4.1.  Normative References
+   IANA is not yet requested to register Table 1 in
+   [IANA.core-parameters].
+
+5.  Security Considerations
+
+   TBD
+
+6.  References
+
+6.1.  Normative References
+
+   [IANA.core-parameters]
+              IANA, "Constrained RESTful Environments (CoRE)
+              Parameters",
+              <https://www.iana.org/assignments/core-parameters>.
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
 
    [RFC7252]  Shelby, Z., Hartke, K., and C. Bormann, "The Constrained
               Application Protocol (CoAP)", RFC 7252,
@@ -222,7 +266,11 @@ Table of Contents
               DOI 10.17487/RFC7641, September 2015,
               <https://www.rfc-editor.org/rfc/rfc7641>.
 
-4.2.  Informative References
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+6.2.  Informative References
 
    [I-D.ietf-core-coap-pubsub]
               Jimenez, J., Koster, M., and A. Keränen, "A publish-
@@ -232,14 +280,6 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-core-
               coap-pubsub-22>.
 
-   [I-D.ietf-core-multipart-ct]
-              Fossati, T., Hartke, K., and C. Bormann, "Multipart
-              Content-Format for the Constrained Application Protocol
-              (CoAP)", Work in Progress, Internet-Draft, draft-ietf-
-              core-multipart-ct-04, 21 August 2019,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-core-
-              multipart-ct-04>.
-
    [I-D.jimenez-core-coap-no-content-00]
               Jimenez, J. and C. Bormann, "The 2.06 (No Content)
               Response Code for the Constrained Application Protocol
@@ -248,16 +288,21 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-jimenez-core-
               coap-no-content-00>.
 
+   [RFC8710]  Fossati, T., Hartke, K., and C. Bormann, "Multipart
+              Content-Format for the Constrained Application Protocol
+              (CoAP)", RFC 8710, DOI 10.17487/RFC8710, February 2020,
+              <https://www.rfc-editor.org/rfc/rfc8710>.
+
 Appendix A.  Open questions
 
    *  We could just as well make Accept repeatable with the same
-      semantics as Accept-Any.
+      semantics as Accept-Any-Of.
 
-   *  Is there any value in having an Accept-All option in parallel to
-      this option that asks for a multipart response that contains all
-      the representations?
+   *  Is there any value in having an Accept-As-Multipart option in
+      parallel to this option that asks for a multipart-core response
+      that contains all [ ? ] the representations?
 
-Appendix B.  Comaparison with 2.06 No Content
+Appendix B.  Comparison with 2.06 No Content
 
    This document was revived with minimal modifications (mostly the
    addition of this appendix) as a response to
@@ -267,10 +312,14 @@ Appendix B.  Comaparison with 2.06 No Content
    [I-D.ietf-core-coap-pubsub]:
 
    *  Only the relaxation of [RFC7641] is needed, not the added Accept-
-      Any option: A pubsub resource only has a single topic-content-
-      format anyway.  (Accept-Any would become relevant if pub-sub were
-      extended to cater for multiple media types; if relevant, this
-      document might be changed to give it ,*/*;q=0.1 semantics).
+      Any-Of option: A pubsub resource only has a single topic-content-
+      format anyway.  (That is, under the assumption that Accept would
+      rarely be sent by pubsub clients, due to the Content-Format of a
+      topic being known and fixed; if variability of the Content-Format
+      is admitted in the broker-Accept-Any-Of is needed for the client
+      to select a subset).  (Accept-Any-Of would become relevant if pub-
+      sub were extended to cater for multiple media types; if relevant,
+      this document might be changed to give it ,*/*;q=0.1 semantics).
 
    *  The null media type hinted at (and the corresponding content
       format) would need to be added to this document; the next section
@@ -288,7 +337,7 @@ Appendix B.  Comaparison with 2.06 No Content
    there is no fresh representation, but possibly tells a bit about the
    history).
 
-B.1.  Suggested media type
+B.1.  Suggested Media Type
 
    The multipart/empty media type indicates an empty set of available
    alternatives.
