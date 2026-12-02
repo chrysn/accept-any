@@ -1,8 +1,9 @@
 ---
 v: 3
-title: Accept-Any option for CoAP
+title: Accept-Any-Of option for CoAP
 docname: draft-amsuess-core-accept-any-latest
 category: std
+stream: IETF
 workgroup: CoRE
 updates: 7641
 keyword: [CoAP, observe]
@@ -12,7 +13,6 @@ venue:
   github: chrysn/accept-any
 author:
 -
-  ins: C. Amsüss
   name: Christian Amsüss
   country: Austria
   email: christian@amsuess.com
@@ -21,7 +21,7 @@ informative:
 
 --- abstract
 
-This memo defines the Accept-Any option,
+This memo defines the Accept-Any-Of option,
 which provides a more flexible content negotiation than the one originally specified
 for the Constrained Application Protocol (CoAP) in {{!RFC7252}}.
 As this is particularly useful with, but ruled out in, CoAP observation ({{!RFC7641}}),
@@ -31,53 +31,64 @@ that is updated to allow it.
 
 # Introduction
 
-\[ This document is document has been revised from the original 2019 version
-after pub-sub moved away from desiring non-crated states,
+\[ This document has been revised from the original 2019 version
+after pub-sub moved away from desiring non-created states,
 and moved back to that during AD review in 2026. \]
 
-When CoAP content format defined in {{!RFC7252}},
-the choice was made to have the initial content negotiation allow the client to only pick zero or one content format.
+When CoAP Content-Format was defined in {{!RFC7252}},
+the choice was made to have the initial content negotiation allow the client to only pick zero or one content format (Accept).
 This is a good choice for many situations
 and ensures that proxies can cache as much as possible without added complexity.
 A client that does not know a usable content format would either leave the request field absent,
 indicating it would accept any response,
-or try several acceptble values in a series of requests.
+or try several acceptable values in a series of requests.
 
 In line with that choice,
-observation ({{!RFC7641}}) required notification responses
-to carry the same content format in the notification as in the original response.
+observation ({{!RFC7641}}) requires notification responses
+to carry the same Content-Format in the notification as in the original response.
 
-For applications that expect a representation to change its representability to change during an observation's lifetime,
-{{?I-D.ietf-core-multipart-ct}} introduces a way of wrapping responses in an application/multipart-core response.
+For applications that expect a representation to change its media type during an observation's lifetime,
+{{?RFC8710}} introduced a way of wrapping response payloads in an application/multipart-core media type.
 That approach is convenient for bags of representations,
 but lacks actual content negotiation
 and produces representations that are not directly usable
 but need to be processed from inside the multipart representation.
 
-This document introduces an additional way for the client to indicate its set of acceptable content formats,
+This document introduces an additional way for the client to indicate its set of acceptable content-formats,
 and removes the same-content-format limitation during observation.
 
+## Conventions
 
-The Accept-Any option
+{::boilerplate bcp14-tagged}
+
+The Accept-Any-Of Option
 ========================
 
-A new option Accept-Any is defined. It is critical \[ I don't fully see
-why but follow Accept here \], safe-to-foward and part of the cache key.
-Its format is uint up to 2 long (indicating content types), it is Class
+A new option Accept-Any-Of is defined. It is critical \[ I don't fully see
+why but follow Accept here \], safe-to-forward and part of the cache key.
+Its format is uint, up to 2 bytes long (indicating a content format), it is Class
 E in OSCORE, usable in requests only, and repeatable.
+
+
+   | No.   | C | U | N | R | Name           | Format | Length | Default  |
+   |-
+   |  TBD1 | x |   |   | x | Accept-Any-Of  | uint   | 0-2    | (none)   |
+{: #tbl-aao title="Accept-Any-Of; C=Critical, U=Unsafe, N=NoCacheKey, R=Repeatable"}
 
 Repeatability is the only aspect in which it differs from Accept in
 terms of option properties.
 
-Its values indicate a list of acceptable representations in order of
+The values in a sequence of Accept-Any-Of options indicate a list of acceptable representations in order of
 decreasing preference. A server MUST answer with the first format it can
 represent the requested state in, or 4.06 (Not Acceptable) if it could
 answer successfully but the response would not match any of the option
 values.
 
-The Accept-Any option MUST NOT be used exactly once;
+The Accept-Any-Of option MUST NOT be used exactly once;
 that request's meaning would be identical to that of a single Accept option.
 Instead, a single Accept option is used.
+
+The Accept-Any-Of option MUST NOT be used alongside an Accept option.
 
 Proxy behavior
 --------------
@@ -87,17 +98,17 @@ A proxy MAY ignore this option per its properties
 but can implement additional behavior to enhance its cache.
 
 A proxy is allowed to serve a cached representation to a request with a different
-sequence of Accept-Any options, provided the second request has an
-Accept value of the cached representation, or all the content formats
+sequence of Accept-Any-Of options, provided the second request has an
+Accept value that matches the cached representation, or all the content formats
 that precede the available content format in the second request's
-Accept-Any options also preceded the available representation in any
+Accept-Any-Of options also preceded the available representation in any
 earlier (fresh) request's list.
 
-When a request that carries Accept-Any is answered 4.06 (or with any
-but the first format requested by Accept-Any in its Content-Format), a proxy SHOULD \[ we
+When a request that carries Accept-Any-Of is answered 4.06 (or with any
+but the first format requested by Accept-Any-Of in its Content-Format), a proxy SHOULD \[ we
 can't have a MUST here w/o making it non-safe-to-forward, but I think
 it's sufficient \] invalidate all known representations in any of the
-requested formats (or the formats preceeding the returned one,
+requested formats (or the formats preceding the returned one,
 respectively).
 
 
@@ -108,12 +119,13 @@ Changed behavior
 ----------------
 
 The requirement that subsequent notifications carry the same
-Content-Format option as the original response ({{!RFC7641}} Section 3.2) is lifted.
+Content-Format option as the original response ({{Section 3.2 of !RFC7641}}) is lifted.
+Note that the requirement resulting from an Accept option in the request (that has the same effect of not admitting changes to the Content-Format) is unchanged.
 
 Rationale
 ---------
 
-Observing resources whose available representations changed is a key feature of Accept-Any,
+Observing resources whose available representations changed is a key feature of Accept-Any-Of,
 and necessary to implement pub-sub topics that have no initial value
 (but a "null" representation with a dedicated content format)
 without losing content negotiation and direct usability of the response.
@@ -131,7 +143,7 @@ Impact
 
 Changes to the returned media type can either happen when
 
-* Accept-Any was sent in the request -- in which case both server and
+* Accept-Any-Of was sent in the request -- in which case both server and
   client know the updated rules, or
 * no Accept header was sent -- in which case the server whose
   representation changes to require a new content format has no clear
@@ -154,24 +166,33 @@ something like 5.02 Bad Gateway), and the client would need to
 re-establish. No proxy implementations are known that implement that
 behavior.
 
+# IANA Considerations
+
+IANA is not yet requested to register {{tbl-aao}} in {{!IANA.core-parameters}}.
+
+# Security Considerations
+
+TBD
+
 --- back
 
 # Open questions
 
-* We could just as well make Accept repeatable with the same semantics as Accept-Any.
+* We could just as well make Accept repeatable with the same semantics as Accept-Any-Of.
 
-* Is there any value in having an Accept-All option in parallel to this option
-  that asks for a multipart response that contains all the representations?
+* Is there any value in having an Accept-As-Multipart option in parallel to this option
+  that asks for a multipart-core response that contains all \[ ? \] the representations?
 
-# Comaparison with 2.06 No Content
+# Comparison with 2.06 No Content
 
 This document was revived with minimal modifications (mostly the addition of this appendix)
 as a response to {{?I-D.jimenez-core-coap-no-content-00}}.
 
 To serve the same purpose as that document for the current {{?I-D.ietf-core-coap-pubsub}}:
 
-- Only the relaxation of {{RFC7641}} is needed, not the added Accept-Any option: A pubsub resource only has a single topic-content-format anyway.
-  (Accept-Any would become relevant if pub-sub were extended to cater for multiple media types;
+- Only the relaxation of {{RFC7641}} is needed, not the added Accept-Any-Of option: A pubsub resource only has a single topic-content-format anyway.
+  (That is, under the assumption that Accept would rarely be sent by pubsub clients, due to the Content-Format of a topic being known and fixed; if variability of the Content-Format is admitted in the broker-Accept-Any-Of is needed for the client to select a subset).
+  (Accept-Any-Of would become relevant if pub-sub were extended to cater for multiple media types;
   if relevant, this document might be changed to give it `,*/*;q=0.1` semantics).
 - The null media type hinted at (and the corresponding content format) would need to be added to this document;
   the next section gives a possible definition.
@@ -184,7 +205,7 @@ More convenient aspects of this approach are that a null media type can easily b
 and that it opens for additional states that can be represented in new media types
 (e.g. a generic "tombstone" type that can be placed in a resource to indicate that there is no fresh representation, but possibly tells a bit about the history).
 
-## Suggested media type
+## Suggested Media Type
 
 The multipart/empty media type indicates an empty set of available alternatives.
 
