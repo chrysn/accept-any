@@ -83,7 +83,7 @@ Table of Contents
      6.2.  Informative References
    Appendix A.  Open questions
    Appendix B.  Comparison with 2.06 No Content
-     B.1.  Suggested Media Type
+     B.1.  Media type for empty resources
    Author's Address
 
 1.  Introduction
@@ -251,6 +251,10 @@ Table of Contents
               Parameters",
               <https://www.iana.org/assignments/core-parameters>.
 
+   [IANA.media-types]
+              IANA, "Media Types",
+              <https://www.iana.org/assignments/media-types>.
+
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
@@ -337,14 +341,30 @@ Appendix B.  Comparison with 2.06 No Content
    there is no fresh representation, but possibly tells a bit about the
    history).
 
-B.1.  Suggested Media Type
+B.1.  Media type for empty resources
 
-   The multipart/empty media type indicates an empty set of available
-   alternatives.
+   [ This text might be moved into [I-D.ietf-core-coap-pubsub] if
+   adopted there. ]
 
-   *  Type name: multipart
+   This document specifies a new media type and content-format that can
+   be used in places where a resource is empty in the sense of not
+   having a representation in any other concrete format.
 
-   *  Subtype name: empty
+   It is encoded in an empty byte sequence.
+
+   Semantically, it is equivalent to a multi-part alternative
+   representation with no actual entries, such as the empty CBOR array
+   encoded in application/multipart-core as defiend in [RFC8710].  Apart
+   from the single-byte saving, having a dedicated media type allows
+   clients to specifically only allow this minimal format in a response,
+   as opposed to being open any media type encoded in a non-empty
+   multipart message.
+
+   For registration into [IANA.media-types], it is described as:
+
+   *  Type name: application
+
+   *  Subtype name: multipart-empty
 
    *  Required parameters: N/A
 
@@ -359,6 +379,20 @@ B.1.  Suggested Media Type
    *  Intended usage: limited use -- in applications where the absence
       of content in a resource is distinct from the resource not
       existing at all.
+
+   In parallel, the content-format CPA26 is described for inclusion into
+   [IANA.core-parameters] with those properties:
+
+   *  Content Type: application/multipart-empty
+
+   *  Content Coding: (none / identity)
+
+   *  Media type: application/multipart-empty
+
+   *  ID: CPA26 [ RFC editor is requested to replacre all occurrences of
+      that value with the value assigned by IANA ]
+
+   *  Reference: [ this document ]
 
 Author's Address
 

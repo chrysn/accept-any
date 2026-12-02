@@ -1206,7 +1206,7 @@ that is updated to allow it.<a href="#section-abstract-1" class="pilcrow">¶</a>
             <p id="section-toc.1-1.8.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-comparison-with-206-no-cont" class="internal xref">Comparison with 2.06 No Content</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
-                <p id="section-toc.1-1.8.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-suggested-media-type" class="internal xref">Suggested Media Type</a></p>
+                <p id="section-toc.1-1.8.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-media-type-for-empty-resour" class="internal xref">Media type for empty resources</a></p>
 </li>
             </ul>
 </li>
@@ -1434,6 +1434,10 @@ behavior.<a href="#section-3.3-3" class="pilcrow">¶</a></p>
         <dd>
 <span class="refAuthor">IANA</span>, <span class="refTitle">"Constrained RESTful Environments (CoRE) Parameters"</span>, <span>&lt;<a href="https://www.iana.org/assignments/core-parameters">https://www.iana.org/assignments/core-parameters</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="IANA.media-types">[IANA.media-types]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"Media Types"</span>, <span>&lt;<a href="https://www.iana.org/assignments/media-types">https://www.iana.org/assignments/media-types</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
@@ -1519,33 +1523,60 @@ More convenient aspects of this approach are that a null media type can easily b
 (as opposed to introducing a variant of DELETE that just affects the content but not the resource as a whole),
 and that it opens for additional states that can be represented in new media types
 (e.g. a generic "tombstone" type that can be placed in a resource to indicate that there is no fresh representation, but possibly tells a bit about the history).<a href="#appendix-B-4" class="pilcrow">¶</a></p>
-<div id="suggested-media-type">
+<div id="media-type-for-empty-resources">
 <section id="appendix-B.1">
-        <h3 id="name-suggested-media-type">
-<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-suggested-media-type" class="section-name selfRef">Suggested Media Type</a>
+        <h3 id="name-media-type-for-empty-resour">
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-media-type-for-empty-resour" class="section-name selfRef">Media type for empty resources</a>
         </h3>
-<p id="appendix-B.1-1">The multipart/empty media type indicates an empty set of available alternatives.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-1">[ This text might be moved into <span>[<a href="#I-D.ietf-core-coap-pubsub" class="cite xref">I-D.ietf-core-coap-pubsub</a>]</span> if adopted there. ]<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-2">This document specifies a new media type and content-format
+that can be used in places where a resource is empty in the sense of not having a representation in any other concrete format.<a href="#appendix-B.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-3">It is encoded in an empty byte sequence.<a href="#appendix-B.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-4">Semantically, it is equivalent to a multi-part alternative representation with no actual entries,
+such as the empty CBOR array encoded in application/multipart-core as defiend in <span>[<a href="#RFC8710" class="cite xref">RFC8710</a>]</span>.
+Apart from the single-byte saving,
+having a dedicated media type allows clients to specifically only allow this minimal format in a response,
+as opposed to being open any media type encoded in a non-empty multipart message.<a href="#appendix-B.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-5">For registration into <span>[<a href="#IANA.media-types" class="cite xref">IANA.media-types</a>]</span>, it is described as:<a href="#appendix-B.1-5" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-B.1-2.1">
-            <p id="appendix-B.1-2.1.1">Type name: multipart<a href="#appendix-B.1-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B.1-6.1">
+            <p id="appendix-B.1-6.1.1">Type name: application<a href="#appendix-B.1-6.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.1-2.2">
-            <p id="appendix-B.1-2.2.1">Subtype name: empty<a href="#appendix-B.1-2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.1-6.2">
+            <p id="appendix-B.1-6.2.1">Subtype name: multipart-empty<a href="#appendix-B.1-6.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.1-2.3">
-            <p id="appendix-B.1-2.3.1">Required parameters: N/A<a href="#appendix-B.1-2.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.1-6.3">
+            <p id="appendix-B.1-6.3.1">Required parameters: N/A<a href="#appendix-B.1-6.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.1-2.4">
-            <p id="appendix-B.1-2.4.1">Optional parameters: N/A<a href="#appendix-B.1-2.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.1-6.4">
+            <p id="appendix-B.1-6.4.1">Optional parameters: N/A<a href="#appendix-B.1-6.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.1-2.5">
-            <p id="appendix-B.1-2.5.1">Encoding considerations: This media type only describes empty representations.<a href="#appendix-B.1-2.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.1-6.5">
+            <p id="appendix-B.1-6.5.1">Encoding considerations: This media type only describes empty representations.<a href="#appendix-B.1-6.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.1-2.6">
-            <p id="appendix-B.1-2.6.1">Applications that use this media type: <span>[<a href="#I-D.ietf-core-coap-pubsub" class="cite xref">I-D.ietf-core-coap-pubsub</a>]</span> (if applied)<a href="#appendix-B.1-2.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.1-6.6">
+            <p id="appendix-B.1-6.6.1">Applications that use this media type: <span>[<a href="#I-D.ietf-core-coap-pubsub" class="cite xref">I-D.ietf-core-coap-pubsub</a>]</span> (if applied)<a href="#appendix-B.1-6.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.1-2.7">
-            <p id="appendix-B.1-2.7.1">Intended usage: limited use -- in applications where the absence of content in a resource is distinct from the resource not existing at all.<a href="#appendix-B.1-2.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.1-6.7">
+            <p id="appendix-B.1-6.7.1">Intended usage: limited use -- in applications where the absence of content in a resource is distinct from the resource not existing at all.<a href="#appendix-B.1-6.7.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="appendix-B.1-7">In parallel, the content-format CPA26 is described for inclusion into <span>[<a href="#IANA.core-parameters" class="cite xref">IANA.core-parameters</a>]</span> with those properties:<a href="#appendix-B.1-7" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-B.1-8.1">
+            <p id="appendix-B.1-8.1.1">Content Type: application/multipart-empty<a href="#appendix-B.1-8.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-8.2">
+            <p id="appendix-B.1-8.2.1">Content Coding: (none / identity)<a href="#appendix-B.1-8.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-8.3">
+            <p id="appendix-B.1-8.3.1">Media type: application/multipart-empty<a href="#appendix-B.1-8.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-8.4">
+            <p id="appendix-B.1-8.4.1">ID: CPA26 [ RFC editor is requested to replacre all occurrences of that value with the value assigned by IANA ]<a href="#appendix-B.1-8.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-8.5">
+            <p id="appendix-B.1-8.5.1">Reference: [ this document ]<a href="#appendix-B.1-8.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
