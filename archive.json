@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T14:18:25.719891+00:00",
+  "timestamp": "2026-12-03T23:46:25.332708+00:00",
   "repo": "chrysn/accept-any",
   "labels": [
     {
@@ -44,6 +44,159 @@
       "color": "ffffff"
     }
   ],
-  "issues": [],
-  "pulls": []
+  "issues": [
+    {
+      "number": 2,
+      "id": "I_kwDOCpW7O88AAAABkiyFEw",
+      "title": "Capitalization of Content-Format",
+      "url": "https://github.com/chrysn/accept-any/issues/2",
+      "state": "OPEN",
+      "author": "chrysn",
+      "authorAssociation": "OWNER",
+      "assignees": [
+        "chrysn"
+      ],
+      "labels": [],
+      "body": "Editing after #1 where @cabo unified the capitalization, I revisited RFC7252 for the authoritative format, because it's weird to say \"media type\" but \"Content-Format\": RFC7252 mostly uses Content-Format, but then also refers to the option rather than the value.\n\nWhen talking about the value, it uses \"content-format\", eg. in \"indicate which content-format it prefers\" or \"indicates the preferred content-format of a response\".\n\nSo I'm inclined to go through them once more and revert #1 where it capitalized the value (or abstract information) and not the option.",
+      "createdAt": "2026-12-02T14:38:22Z",
+      "updatedAt": "2026-12-02T14:38:22Z",
+      "closedAt": null,
+      "comments": []
+    }
+  ],
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOCpW7O88AAAABTT5L7g",
+      "title": "Rename to Accept-Any-Of, fix some nits, advance some questions",
+      "url": "https://github.com/chrysn/accept-any/pull/1",
+      "state": "MERGED",
+      "author": "cabo",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-01T17:26:42Z",
+      "updatedAt": "2026-12-02T14:33:13Z",
+      "baseRepository": "chrysn/accept-any",
+      "baseRefName": "main",
+      "baseRefOid": "0762ae07b0bf87e170743b9e58e9acd4693c1573",
+      "headRepository": "cabo/accept-any",
+      "headRefName": "nits-00",
+      "headRefOid": "adca323b3b099d198e53e21f4a836c94a42b577e",
+      "closedAt": "2026-12-02T14:33:13Z",
+      "mergedAt": "2026-12-02T14:33:13Z",
+      "mergedBy": "chrysn",
+      "mergeCommit": {
+        "oid": "360d4e9cab5c6a119fe209d73ab5ae6614df2e5a"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOCpW7O88AAAABbqIeNA",
+          "commit": {
+            "abbreviatedOid": "931e2c6"
+          },
+          "author": "chrysn",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "Thanks! Comments inline, mostly on the open questions.",
+          "createdAt": "2026-12-02T12:52:23Z",
+          "updatedAt": "2026-12-02T13:00:30Z",
+          "comments": [
+            {
+              "originalPosition": 3,
+              "body": "Thanks, yes, that is a better name.",
+              "createdAt": "2026-12-02T12:52:23Z",
+              "updatedAt": "2026-12-02T13:00:30Z"
+            },
+            {
+              "originalPosition": 140,
+              "body": "In a sense, yes -- but as it has always been, that is also a consequence of the requirement that responses match the Accept (RFC7252 5.10.4):\n\n> If the preferred Content-Format cannot be returned, then a 4.06 \"Not Acceptable\" MUST be sent as a response, unless another error code takes precedence for this response.\n\n(Which is kind of a troublesome line for 2.06, because 2.06 is not an error code)",
+              "createdAt": "2026-12-02T12:55:54Z",
+              "updatedAt": "2026-12-02T13:00:30Z"
+            },
+            {
+              "originalPosition": 194,
+              "body": "That is assuming that there is any point in sending Accept in pubsub -- and my impression so far is that as of now, topic content formats are fixed and discovered, so an Accept option in a pubsub request would be more of a novelty. (See also thread at https://mailarchive.ietf.org/arch/msg/core/382iJru-hKHUdJErErVwOzV4qmg )",
+              "createdAt": "2026-12-02T12:58:23Z",
+              "updatedAt": "2026-12-02T13:00:30Z"
+            },
+            {
+              "originalPosition": 105,
+              "body": "Yes.\n\nNot sure about being a normative requirement: Both options pose requirements on the response, and one just has a strictly stricter set.",
+              "createdAt": "2026-12-02T13:00:07Z",
+              "updatedAt": "2026-12-02T13:00:30Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOCpW7O88AAAABbrb1XQ",
+          "commit": {
+            "abbreviatedOid": "931e2c6"
+          },
+          "author": "chrysn",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T14:10:58Z",
+          "updatedAt": "2026-12-02T14:27:46Z",
+          "comments": [
+            {
+              "originalPosition": 105,
+              "body": "```suggestion\nThe Accept-Any-Of option MUST NOT be used alongside an Accept option.\n```\n\nBut let's go with a normative statement here -- I think that'd also allow recipients to simplify processing (eg. to spool them in a single set).",
+              "createdAt": "2026-12-02T14:10:59Z",
+              "updatedAt": "2026-12-02T14:27:47Z"
+            },
+            {
+              "originalPosition": 140,
+              "body": "```suggestion\nNote that the requirement resulting from an Accept option in the request (that has the same effect of not admitting changes to the Content-Format) is unchanged.\n```\n\nWould that work?",
+              "createdAt": "2026-12-02T14:15:48Z",
+              "updatedAt": "2026-12-02T14:27:47Z"
+            },
+            {
+              "originalPosition": 165,
+              "body": "```suggestion\nIANA is not yet requested to register {{tbl-aao}} in {{!IANA.core-parameters}}.\n```",
+              "createdAt": "2026-12-02T14:16:38Z",
+              "updatedAt": "2026-12-02T14:27:46Z"
+            },
+            {
+              "originalPosition": 194,
+              "body": "```suggestion\n  (That is, under the assumption that Accept would rarely be sent by pubsub clients, due to the Content-Format of a topic being known and fixed; if variability of the Content-Format is admitted in the broker-Accept-Any-Of is needed for the client to select a subset).\n```",
+              "createdAt": "2026-12-02T14:18:26Z",
+              "updatedAt": "2026-12-02T14:27:47Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": "PR_kwDOCpW7O88AAAABTlGqcg",
+      "title": "Rename media type for empty resources, and add details",
+      "url": "https://github.com/chrysn/accept-any/pull/3",
+      "state": "MERGED",
+      "author": "chrysn",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-02T14:54:53Z",
+      "updatedAt": "2026-12-02T14:56:56Z",
+      "baseRepository": "chrysn/accept-any",
+      "baseRefName": "main",
+      "baseRefOid": "360d4e9cab5c6a119fe209d73ab5ae6614df2e5a",
+      "headRepository": "chrysn/accept-any",
+      "headRefName": "multipart-concrete",
+      "headRefOid": "a09b8100744b7e5bd91e9cd936c6a5a540002807",
+      "closedAt": "2026-12-02T14:56:08Z",
+      "mergedAt": "2026-12-02T14:56:08Z",
+      "mergedBy": "chrysn",
+      "mergeCommit": {
+        "oid": "ffb9cf72c54e7427eaac4ee613e2549483801e1e"
+      },
+      "comments": [],
+      "reviews": []
+    }
+  ]
 }
